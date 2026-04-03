@@ -37,6 +37,7 @@ let dongYao = [];
 let yaoData = [];
 let divinationData = {};
 let userPlot = '';
+let lastOracleText = '';
 
 function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
@@ -330,6 +331,11 @@ async function submitDivination() {
 
     // 打字机效果
     typewriterEffect($('#oracle-result'), data.answer || '');
+    lastOracleText = data.answer || '';
+
+    // 显示导出按钮
+    const exportBtn = $('#export-btn');
+    if (exportBtn) exportBtn.style.display = 'block';
 
     // 后端卦名填充（作为后备/备用显示）
     if (data.benName && data.bianName) {
@@ -368,12 +374,57 @@ async function typewriterEffect(el, text) {
   tick();
 }
 
+// ============================================================
+// 导出神谕
+// ============================================================
+function exportOracle() {
+  if (!lastOracleText) return;
+
+  const benName = HEX_NAMES[divinationData.benKey] || '未知';
+  const bianName = divinationData.bianKey ? (HEX_NAMES[divinationData.bianKey] || '未知') : '无（静卦）';
+  const dongNames = dongYao.length > 0
+    ? dongYao.map(i => tossResults[i].position + ' ' + tossResults[i].transformLabel).join('、')
+    : '无';
+
+  const now = new Date();
+  const dateStr = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日 ${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+
+  const header = `═══════════════════════════════════
+  Story Oracle · 故事神谕占卜记录
+  ${dateStr}
+═══════════════════════════════════
+
+【本卦】${benName}
+【变卦】${bianName}
+【动爻】${dongNames}
+
+───────────────────────────────────
+【用户剧情】
+${userPlot}
+───────────────────────────────────
+
+【神谕正文】
+${lastOracleText}
+`;
+
+  const blob = new Blob([header], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `StoryOracle_${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}_${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
 function resetAll() {
   tossResults = [];
   dongYao = [];
   yaoData = [];
   divinationData = {};
   userPlot = '';
+  lastOracleText = '';
   currentStep = 1;
 
   const ta = $('#plot-textarea');
@@ -391,6 +442,8 @@ function resetAll() {
   $('#oracle-result').textContent = '';
   $('#ai-oracle-btn').style.display = 'none';
   $('#ai-oracle-btn').classList.remove('glow');
+  const exportBtn = $('#export-btn');
+  if (exportBtn) exportBtn.style.display = 'none';
   const benSymbol = $('#ben-symbol');
   if (benSymbol) benSymbol.innerHTML = '';
   const benJudgements = $('#ben-yao-judgements');
@@ -438,6 +491,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const resetBtn = $('#reset-btn');
   if (resetBtn) resetBtn.addEventListener('click', resetAll);
+
+  const exportBtn = $('#export-btn');
+  if (exportBtn) exportBtn.addEventListener('click', exportOracle);
 
   // 初始化显示
   $('#step2-area').style.display = 'none';

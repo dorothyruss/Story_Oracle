@@ -724,6 +724,27 @@ header {
   color: var(--text-primary);
   white-space: pre-wrap;
   text-shadow: 0 0 10px rgba(201,168,76,0.15);
+  margin-bottom: 16px;
+}
+
+.export-btn {
+  display: block;
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--border-gold);
+  color: var(--gold);
+  font-size: 0.95rem;
+  padding: 10px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  letter-spacing: 0.1em;
+  transition: all 0.3s;
+  text-align: center;
+}
+
+.export-btn:hover {
+  background: rgba(201,168,76,0.1);
+  box-shadow: 0 0 20px rgba(201,168,76,0.2);
 }
 
 /* ---- 滚动条 ---- */
