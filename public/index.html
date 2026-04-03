@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Story Oracle · 故事神谕</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-pattern"></div>
+  <div class="glow-orb orb1"></div>
+  <div class="glow-orb orb2"></div>
+  <div class="glow-orb orb3"></div>
+
+  <div class="container">
+    <header>
+      <div class="title-area">
+        <h1 class="main-title">
+          <span class="title-icon">☯</span>
+          Story Oracle
+        </h1>
+        <p class="subtitle">易经起卦 · AI 破局</p>
+      </div>
+      <button id="reset-btn" class="reset-btn">🔄 重新起卦</button>
+    </header>
+
+    <!-- ===================== 第一步：凝神聚气 ===================== -->
+    <section id="step1-area" class="step-section">
+      <div class="step-indicator">
+        <span class="step-badge active">第一步</span>
+        <span class="step-title">凝神聚气 · 输入困局</span>
+      </div>
+
+      <div class="ritual-banner">
+        <div class="taiji-icon">☯</div>
+        <p class="ritual-text">静心凝神，默念心中困局</p>
+      </div>
+
+      <div class="plot-input-area">
+        <textarea
+          id="plot-textarea"
+          class="plot-input"
+          placeholder="『请先写下你当前卡壳的小说剧情或面临的困境...』"
+          rows="6"
+        ></textarea>
+        <div class="input-hint">输入完成后，按 Ctrl+Enter 或点击下方按钮确认</div>
+      </div>
+
+      <button id="plot-submit-btn" class="submit-btn" disabled>
+        ✨ 确认心念 · 开始起卦
+      </button>
+    </section>
+
+    <!-- ===================== 第二步：赛博起卦 ===================== -->
+    <section id="step2-area" class="step-section">
+      <div class="step-indicator">
+        <span class="step-badge active">第二步</span>
+        <span class="step-title">赛博起卦 · 掷铜钱</span>
+      </div>
+
+      <div class="toss-intro">
+        <p>六爻既定，命数已悬——请依次掷下六枚铜钱</p>
+      </div>
+
+      <div class="coin-area">
+        <div class="coin-container">
+          <div id="coin" class="coin">
+            <div class="coin-face front">☰</div>
+            <div class="coin-face back">◎</div>
+          </div>
+        </div>
+
+        <div class="toss-info">
+          <div id="coin-result" class="coin-result">等待掷币...</div>
+          <div id="yao-type" class="yao-type"></div>
+        </div>
+
+        <button id="toss-btn" class="toss-btn">
+          ⚡ 掷铜钱
+        </button>
+      </div>
+
+      <!-- 六爻进度槽 -->
+      <div class="yao-progress">
+        <div class="yao-slot" id="slot-0"><span class="slot-num">初</span></div>
+        <div class="yao-slot" id="slot-1"><span class="slot-num">二</span></div>
+        <div class="yao-slot" id="slot-2"><span class="slot-num">三</span></div>
+        <div class="yao-slot" id="slot-3"><span class="slot-num">四</span></div>
+        <div class="yao-slot" id="slot-4"><span class="slot-num">五</span></div>
+        <div class="yao-slot" id="slot-5"><span class="slot-num">上</span></div>
+      </div>
+
+      <!-- 摇卦记录 -->
+      <div id="toss-log" class="toss-log"></div>
+    </section>
+
+    <!-- ===================== 第三步：神谕降临 ===================== -->
+    <section id="step3-area" class="step-section">
+      <div class="step-indicator">
+        <span class="step-badge active">第三步</span>
+        <span class="step-title">神谕降临 · AI 破局</span>
+      </div>
+
+      <div class="hexagrams-display">
+        <!-- 本卦 -->
+        <div class="hexagram-panel ben-panel">
+          <div class="hex-name-label">本卦</div>
+          <div id="ben-hex-name" class="hex-name"></div>
+          <div id="ben-symbol" class="hex-symbol"></div>
+          <div id="ben-yao-judgements" class="yao-judgements"></div>
+        </div>
+
+        <!-- 分隔符 -->
+        <div class="hex-divider">
+          <div class="transform-arrow">➔</div>
+        </div>
+
+        <!-- 变卦 -->
+        <div class="hexagram-panel bian-panel">
+          <div class="hex-name-label">变卦</div>
+          <div id="bian-hex-name" class="hex-name"></div>
+          <div id="bian-symbol" class="hex-symbol"></div>
+          <div id="bian-yao-judgements" class="yao-judgements"></div>
+        </div>
+      </div>
+
+      <!-- 动爻说明 -->
+      <div id="dong-yao-desc" class="dong-yao-desc"></div>
+
+      <!-- AI 按钮 -->
+      <button id="ai-oracle-btn" class="ai-btn" style="display:none">
+        ⚡ 天机已定，请求 AI 破局
+      </button>
+    </section>
+
+    <!-- ===================== 神谕区 ===================== -->
+    <section id="oracle-section" class="step-section" style="display:none">
+      <div class="oracle-header">
+        <div class="oracle-icon">🔮</div>
+        <h2>神谕降临</h2>
+      </div>
+      <div id="oracle-loading" class="oracle-loading" style="display:none">
+        <div class="loading-dots">
+          <span></span><span></span><span></span>
+        </div>
+        <p>天机运算中，请稍候...</p>
+      </div>
+      <div id="oracle-result" class="oracle-result"></div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
